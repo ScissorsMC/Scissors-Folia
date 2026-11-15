@@ -778,10 +778,10 @@ index 07d06eaea3ab06b021f292800e6e18dbe07e99d4..40c88ef85217b54600c06fb8cd980b1f
  
              @Override
 diff --git a/net/minecraft/world/entity/EntityType.java b/net/minecraft/world/entity/EntityType.java
-index bd570bac12e48dd2ebfd7e71cb792f779a210137..d612fafdc0e6f890df2cd4fd45b76d6931bc59a1 100644
+index 1dd323e48ac85e607051026b16170aab63f11415..c38dc2c94f88cc3b9ba8db5cf1739b72298cc7ee 100644
 --- a/net/minecraft/world/entity/EntityType.java
 +++ b/net/minecraft/world/entity/EntityType.java
-@@ -416,7 +416,7 @@ public class EntityType<T extends Entity> implements EntityTypeTest<Entity, T>,
+@@ -423,7 +423,7 @@ public class EntityType<T extends Entity> implements EntityTypeTest<Entity, T>,
              () -> {
                  LOGGER.warn("Skipping Entity with id {}", input.getStringOr("id", "[invalid]"));
                  if ((DEBUG_ENTITIES_WITH_INVALID_IDS || level.getCraftServer().getServer().isDebugging()) && input instanceof TagValueInput tagInput) {

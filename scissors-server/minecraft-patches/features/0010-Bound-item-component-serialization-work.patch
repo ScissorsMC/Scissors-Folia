@@ -402,7 +402,7 @@ index 99668e7ac52fa079d7a475ff3fc3b63c566b2d63..8202975a9668e137b2825bf7510b3221
  
      public static DataComponentPatch.Builder builder() {
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 777beb096333a31f1baa941ed0b734af7ef1db9f..3530469d3a5258fcf99d979bc3bfafc425eb7d26 100644
+index 552df6d48924b87be83561bb0905976c15f9ce20..a11bd7c2ade4066815ca49bdff6b5fcc41276d03 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -3739,7 +3739,7 @@ public class ServerGamePacketListenerImpl
@@ -415,7 +415,7 @@ index 777beb096333a31f1baa941ed0b734af7ef1db9f..3530469d3a5258fcf99d979bc3bfafc4
                  long now = Util.getMillis();
                  if (now - this.lastUnsafeCreativeItemWarning >= UNSAFE_CREATIVE_ITEM_LOG_INTERVAL) {
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index eb03191ea7011be2fc9223e3f8653d7f6119787d..48a501f83a097ed01d59e5d3aaf314a68b2769f7 100644
+index 8baf332f96f68e37f0ae5e0e631b7ca0ea5374be..8cc64ce69c56168662c1c5fa9b2c3921825e03e2 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
 @@ -169,6 +169,7 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {

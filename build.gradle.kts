@@ -55,6 +55,7 @@ project(":folia-checkstyle") {
 subprojects {
     apply(plugin = "java-library")
     apply(plugin = "maven-publish")
+    apply(plugin = "io.papermc.paperweight.paper-checkstyle")
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
@@ -89,6 +90,10 @@ subprojects {
     repositories {
         mavenCentral()
         maven(paperMavenPublicUrl)
+    }
+
+    dependencies {
+        "checkstyle"(project(":folia-checkstyle"))
     }
 
     extensions.configure<PublishingExtension> {

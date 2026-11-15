@@ -1,6 +1,6 @@
 --- a/folia-server/build.gradle.kts
 +++ b/folia-server/build.gradle.kts
-@@ -23,7 +_,9 @@
+@@ -24,7 +_,9 @@
      filterPatches = false
      gitFilePatches = false
  
@@ -11,7 +11,7 @@
          upstream.patchDir("paperServer") {
              upstreamPath = "paper-server"
              excludes = setOf("src/minecraft", "patches", "build.gradle.kts")
-@@ -32,7 +_,17 @@
+@@ -33,7 +_,17 @@
          }
      }
  
@@ -30,7 +30,21 @@
  
  
      updatingMinecraft {
-@@ -134,7 +_,7 @@
+@@ -49,6 +_,13 @@
+     overrideConfigFile.set(layout.projectDirectory.file("../paper-server/.checkstyle/checkstyle.xml"))
+ }
+ 
++// Scissors-Folia start - Folia's configuration excludes (paper|folia)-server/src/minecraft; this project's Minecraft worktree is src/minecraft.
++tasks.withType<Checkstyle>().configureEach {
++    val minecraftSourceDir = layout.projectDirectory.dir("src/minecraft").asFile
++    exclude { it.file.startsWith(minecraftSourceDir) }
++}
++// Scissors-Folia end
++
+ tasks.generateDevelopmentBundle {
+     libraryRepositories.addAll(
+         "https://repo.maven.apache.org/maven2/",
+@@ -143,7 +_,7 @@
  }
  
  dependencies {
@@ -39,7 +53,7 @@
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.2"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -200,18 +_,19 @@
+@@ -209,18 +_,19 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
@@ -64,7 +78,7 @@
          )
          for (tld in setOf("net", "com", "org")) {
              attributes("$tld/bukkit", "Sealed" to true)
-@@ -368,7 +_,7 @@
+@@ -377,7 +_,7 @@
  }
  
  fill {

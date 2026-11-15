@@ -40,10 +40,10 @@ index 6bb34d13d6806f93a67b0d8fc63a272e7b4172d2..99d96599997a1aa009861c144dcff470
          this.chatSession = oldPlayer.chatSession;
          this.gameMode.setGameModeForPlayer(oldPlayer.gameMode.getGameModeForPlayer(), oldPlayer.gameMode.getPreviousGameModeForPlayer());
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index a66f01754046bd9e3946552cac794b2f624214f9..c83dfcaaeb2f87bec1e787ccaec8edbbae4966fa 100644
+index 44e865f2e0660a7605923f76c1943f081c19a07e..71b4ff00e3d6f8163b58c669c7168b3b9c963838 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -4801,7 +4801,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4812,7 +4812,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.stopLocationBasedEffects(brokenItem, inSlot, this.attributes);
      }
  

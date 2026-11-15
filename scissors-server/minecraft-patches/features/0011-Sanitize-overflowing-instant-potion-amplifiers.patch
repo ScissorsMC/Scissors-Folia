@@ -170,7 +170,7 @@ index 504472285bd8c173de2b406365d04e31870f85b8..ac270dad01ad02f4d734db67f3b2e1a3
      }
  
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index 48a501f83a097ed01d59e5d3aaf314a68b2769f7..8d263f2e560640afd74a351caa8802a7e22b8c46 100644
+index 8cc64ce69c56168662c1c5fa9b2c3921825e03e2..95080148a8ee17366b96e46cfeac25c79c6b5e1b 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
 @@ -408,6 +408,18 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
