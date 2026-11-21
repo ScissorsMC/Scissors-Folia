@@ -6,7 +6,7 @@ Subject: [PATCH] Bound item component serialization work
 Reject or strip component values whose encoded structure exceeds a shared complexity budget before codec traversal can stall the server. Apply the same rule to persistent and network boundaries so alternate component carriers cannot bypass it.
 
 diff --git a/net/minecraft/core/component/DataComponentPatch.java b/net/minecraft/core/component/DataComponentPatch.java
-index 99668e7ac52fa079d7a475ff3fc3b63c566b2d63..8202975a9668e137b2825bf7510b3221841bdf4b 100644
+index 0926a435ce2ddd0373e0ed2dbf8c502546d9023e..361d336db298046e25e52db00f8fba474a61ec5a 100644
 --- a/net/minecraft/core/component/DataComponentPatch.java
 +++ b/net/minecraft/core/component/DataComponentPatch.java
 @@ -1,25 +1,46 @@

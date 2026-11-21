@@ -6,7 +6,7 @@ Subject: [PATCH] Bound item dump SNBT output
 Use the explicitly bounded pretty printer for operator-facing item diagnostics so hostile components cannot create unbounded command output.
 
 diff --git a/src/main/java/io/papermc/paper/command/subcommands/DumpItemCommand.java b/src/main/java/io/papermc/paper/command/subcommands/DumpItemCommand.java
-index 39b20d4b1e120aa54061e23ac57df0ee1fa63f5a..a81cb76244dc3f6f3ae9780b694ce6c1d8d37cef 100644
+index 2bb6762ab7671aa72287123e56bbb94f622bf7ae..9c8ff325cd6ce3fa8747738330742eb6d047ee68 100644
 --- a/src/main/java/io/papermc/paper/command/subcommands/DumpItemCommand.java
 +++ b/src/main/java/io/papermc/paper/command/subcommands/DumpItemCommand.java
 @@ -124,7 +124,7 @@ public final class DumpItemCommand implements PaperSubcommand {

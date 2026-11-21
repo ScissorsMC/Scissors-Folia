@@ -6,7 +6,7 @@ Subject: [PATCH] Sanitize overflowing instant potion amplifiers
 Cap custom instant health and damage potion amplifiers at the largest vanilla level, and use saturating arithmetic at the effect sink so raw callers cannot turn healing negative through an overflowing shift.
 
 diff --git a/net/minecraft/world/effect/HealOrHarmMobEffect.java b/net/minecraft/world/effect/HealOrHarmMobEffect.java
-index 9afd06d4244672f2b9f830e163b0ce19387557f1..780a12b0d5f17df945f6dbe1c4b9f93774d31b6c 100644
+index 19cf9169c1180bc7e4662a6a002270ec85ba9167..2aa97a6f27f90338516424b5cb48b5d00dab90fa 100644
 --- a/net/minecraft/world/effect/HealOrHarmMobEffect.java
 +++ b/net/minecraft/world/effect/HealOrHarmMobEffect.java
 @@ -1,6 +1,7 @@
@@ -67,7 +67,7 @@ index 9afd06d4244672f2b9f830e163b0ce19387557f1..780a12b0d5f17df945f6dbe1c4b9f937
 +    // Scissors end - prevent instant health/damage amplifier shift overflow
  }
 diff --git a/net/minecraft/world/effect/MobEffectInstance.java b/net/minecraft/world/effect/MobEffectInstance.java
-index 8ed9dc186580b438da202a978ac883daca732a6e..ae86de1dae1c2e55e8355fc4919f285b3bad42ee 100644
+index c7ae8d271adbb3e19dd28988e331c3fb1e1df6fe..87424528676b2002528cfcee84592ef17d3a00c0 100644
 --- a/net/minecraft/world/effect/MobEffectInstance.java
 +++ b/net/minecraft/world/effect/MobEffectInstance.java
 @@ -8,8 +8,11 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -140,7 +140,7 @@ index 8ed9dc186580b438da202a978ac883daca732a6e..ae86de1dae1c2e55e8355fc4919f285b
          return this.ambient;
      }
 diff --git a/net/minecraft/world/entity/AreaEffectCloud.java b/net/minecraft/world/entity/AreaEffectCloud.java
-index b5c2172073b915f1b94147993997273550287500..7f37f9b1f21ef9a4631f8972137de1a664778c65 100644
+index aac6a4c753a1ca4e1161030d02801bc9a1c3080f..8d81739f2519fb26d5e7d608ae45a4cb63effe6f 100644
 --- a/net/minecraft/world/entity/AreaEffectCloud.java
 +++ b/net/minecraft/world/entity/AreaEffectCloud.java
 @@ -110,7 +110,9 @@ public class AreaEffectCloud extends Entity implements TraceableEntity {
@@ -155,7 +155,7 @@ index b5c2172073b915f1b94147993997273550287500..7f37f9b1f21ef9a4631f8972137de1a6
      }
  
 diff --git a/net/minecraft/world/entity/projectile/arrow/Arrow.java b/net/minecraft/world/entity/projectile/arrow/Arrow.java
-index 504472285bd8c173de2b406365d04e31870f85b8..ac270dad01ad02f4d734db67f3b2e1a376421e95 100644
+index 53e90272d740f29576bebbf9e97f2a6bce370757..a1c840cf206c4fb62f90314208e37b9f74b44e23 100644
 --- a/net/minecraft/world/entity/projectile/arrow/Arrow.java
 +++ b/net/minecraft/world/entity/projectile/arrow/Arrow.java
 @@ -47,7 +47,9 @@ public class Arrow extends AbstractArrow {
@@ -193,7 +193,7 @@ index 8cc64ce69c56168662c1c5fa9b2c3921825e03e2..95080148a8ee17366b96e46cfeac25c7
  
          // There is no vanilla area-effect-cloud spawn egg. Restore the concrete egg's registered entity rather than
 diff --git a/net/minecraft/world/item/alchemy/PotionContents.java b/net/minecraft/world/item/alchemy/PotionContents.java
-index c8b2a548468458cccd0715dc583c20e4203ff1d2..32b5d8a3b93047622e4f22336b297cddd8cd798a 100644
+index ed4ac27a9c934e641be488e80ed0d5e32bc9dc46..52f831827c17893ea2ae9f4175b0c29b6d38a980 100644
 --- a/net/minecraft/world/item/alchemy/PotionContents.java
 +++ b/net/minecraft/world/item/alchemy/PotionContents.java
 @@ -67,6 +67,25 @@ public record PotionContents(Optional<Holder<Potion>> potion, Optional<Integer>

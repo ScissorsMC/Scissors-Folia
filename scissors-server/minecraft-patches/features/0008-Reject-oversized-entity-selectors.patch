@@ -6,7 +6,7 @@ Subject: [PATCH] Reject oversized entity selectors
 Reject command selector distance and volume bounds beyond 1024 blocks, along with non-finite x, y, and z coordinates, before they can trigger invalid or enormous queries. Apply the same checks to programmatically constructed selectors and rate-limit rejection logging.
 
 diff --git a/net/minecraft/commands/arguments/selector/EntitySelector.java b/net/minecraft/commands/arguments/selector/EntitySelector.java
-index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..300a31d4d6b3b9fbcea0c45f2969dca453d64e2d 100644
+index 4b8f1cc0f98c881e2130cc8e06c92fe0d297b515..f84e682360e5a68e1071637f8d975fbf589f9647 100644
 --- a/net/minecraft/commands/arguments/selector/EntitySelector.java
 +++ b/net/minecraft/commands/arguments/selector/EntitySelector.java
 @@ -2,10 +2,15 @@ package net.minecraft.commands.arguments.selector;
@@ -145,7 +145,7 @@ index 6c05b9276bdc267a36376f6c64592a50e4b2b36e..300a31d4d6b3b9fbcea0c45f2969dca4
          boolean filterFeatures = enabledFeatures != null;
          boolean filterAabb = absoluteAabb != null;
 diff --git a/net/minecraft/commands/arguments/selector/options/EntitySelectorOptions.java b/net/minecraft/commands/arguments/selector/options/EntitySelectorOptions.java
-index 0897a2c1538f0cb572848c6ef7d0edfb172e2dea..5119baa871bfd85aacb3eef72aae061d67649a0d 100644
+index 043d56f0cd186847a946d5983d1e360420dfc98f..a70d7bf4d4d6d087c0c1c97ad4f19bbe666c6d6d 100644
 --- a/net/minecraft/commands/arguments/selector/options/EntitySelectorOptions.java
 +++ b/net/minecraft/commands/arguments/selector/options/EntitySelectorOptions.java
 @@ -14,6 +14,8 @@ import java.util.Map;

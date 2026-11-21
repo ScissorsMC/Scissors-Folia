@@ -6,7 +6,7 @@ Subject: [PATCH] Sanitize area effect cloud particles
 Area-effect clouds make clients construct particles proportional to squared radius before queue limits apply. Restrict clouds to vanilla particle implementations and bound radius, active duration, wait time, and loaded age so custom particles or long-lived clouds cannot create unbounded client work.
 
 diff --git a/net/minecraft/world/entity/AreaEffectCloud.java b/net/minecraft/world/entity/AreaEffectCloud.java
-index c5a212e73c2efeb1f440778cb3f1fa6ee8165e63..b5c2172073b915f1b94147993997273550287500 100644
+index bf21da216549aae98cf710b815a5b31fdff4c0b3..aac6a4c753a1ca4e1161030d02801bc9a1c3080f 100644
 --- a/net/minecraft/world/entity/AreaEffectCloud.java
 +++ b/net/minecraft/world/entity/AreaEffectCloud.java
 @@ -1,15 +1,20 @@

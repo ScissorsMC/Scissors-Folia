@@ -19,7 +19,7 @@ age tracking or per-tick scans. Do not remove carts or cargo. Leave saved
 piles, movement and dimension transfers alone. Keep warnings infrequent.
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
-index 5b7ed8e5067683143c99473a126e17baa531903c..b92ab44b3a2682a8f9479302fbbb3f835bd332f1 100644
+index 8c298bb7bd02aa6bcd1bc96476484ba98f7634f3..2b1c9da4e6e998230c6be588f92bb2cd0d1cecdc 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/ChunkEntitySlices.java
 @@ -19,6 +19,7 @@ import net.minecraft.util.ProblemReporter;
@@ -215,10 +215,10 @@ index ca5065d057d039aaaa2334534edae351749cc7a0..ffaf55f1b77304ba474a8296b609c110
          } else {
              entities = ((ChunkSystemEntityGetter)world).moonrise$getHardCollidingEntities(entity, aabb, predicate);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index d8fc1c72bf332d88171a0ed2698c11638499a814..e4bb314b1c4b87e18d08458c885595b9868d6215 100644
+index 369a0c3c92c572b2e6311cb2e531c99cdce2deca..dad16dbd2db74ac99379ac23c127170e4240b530 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -1796,7 +1796,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1794,7 +1794,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              }
              // CraftBukkit end
  
@@ -228,7 +228,7 @@ index d8fc1c72bf332d88171a0ed2698c11638499a814..e4bb314b1c4b87e18d08458c885595b9
      }
  
 diff --git a/net/minecraft/world/entity/vehicle/VehicleEntity.java b/net/minecraft/world/entity/vehicle/VehicleEntity.java
-index 96b0fa2ebab15a939a5162d23b3ad9b92365d818..08415eff1b4e54d3874106bfeccb07082c0767b3 100644
+index b88ddad3a16ee72a8c0bc6f6b4265e8e31356592..0e5a11ad8d8cc19fc3fec3d0753aaf304fcede20 100644
 --- a/net/minecraft/world/entity/vehicle/VehicleEntity.java
 +++ b/net/minecraft/world/entity/vehicle/VehicleEntity.java
 @@ -1,10 +1,17 @@
@@ -383,7 +383,7 @@ index 96b0fa2ebab15a939a5162d23b3ad9b92365d818..08415eff1b4e54d3874106bfeccb0708
          this.destroy(level, this.getDropItem());
      }
 diff --git a/net/minecraft/world/entity/vehicle/boat/AbstractBoat.java b/net/minecraft/world/entity/vehicle/boat/AbstractBoat.java
-index 6c9ec44a46b6f40a2b8b008cc50c0cafe5e909e6..9dc7ea63decda73cff366a6de5a681e47e69239a 100644
+index d809a02358ec585f6e69f8d884df02a811c01cce..e0ebe9cf0779a5c58a5fc89e6500fd4757a8b809 100644
 --- a/net/minecraft/world/entity/vehicle/boat/AbstractBoat.java
 +++ b/net/minecraft/world/entity/vehicle/boat/AbstractBoat.java
 @@ -322,7 +322,7 @@ public abstract class AbstractBoat extends VehicleEntity implements Leashable {
@@ -396,7 +396,7 @@ index 6c9ec44a46b6f40a2b8b008cc50c0cafe5e909e6..9dc7ea63decda73cff366a6de5a681e4
              boolean addNewPassengers = !this.level().isClientSide() && !(this.getControllingPassenger() instanceof Player);
  
 diff --git a/net/minecraft/world/entity/vehicle/minecart/AbstractMinecart.java b/net/minecraft/world/entity/vehicle/minecart/AbstractMinecart.java
-index db16f4802235646d3e20eebf417951391f3193e8..a58f66a2336a9dec5dbc84b27e942b8ff04097e0 100644
+index b762903b12707e12e5c35516f530b65c1f7c7d27..d0a022a1f388390bfe976887df3fc9d88419ca35 100644
 --- a/net/minecraft/world/entity/vehicle/minecart/AbstractMinecart.java
 +++ b/net/minecraft/world/entity/vehicle/minecart/AbstractMinecart.java
 @@ -4,8 +4,10 @@ import com.google.common.collect.ImmutableList;
@@ -424,7 +424,7 @@ index db16f4802235646d3e20eebf417951391f3193e8..a58f66a2336a9dec5dbc84b27e942b8f
      protected Entity.MovementEmission getMovementEmission() {
          return Entity.MovementEmission.EVENTS;
 diff --git a/net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior.java b/net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior.java
-index eacf2358d0eeb9a4b07181bb01e78e781c2d069d..70ebeb51a1518e0206f21109ff066ec5c41961fc 100644
+index d76d9b08acc5e53299e9efbecda0041097748fd7..937859a599308a862ded1964f454b635e46e66e0 100644
 --- a/net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior.java
 +++ b/net/minecraft/world/entity/vehicle/minecart/NewMinecartBehavior.java
 @@ -522,7 +522,7 @@ public class NewMinecartBehavior extends MinecartBehavior {
@@ -455,7 +455,7 @@ index eacf2358d0eeb9a4b07181bb01e78e781c2d069d..70ebeb51a1518e0206f21109ff066ec5
                      // CraftBukkit start
                      org.bukkit.event.vehicle.VehicleEntityCollisionEvent collisionEvent = new org.bukkit.event.vehicle.VehicleEntityCollisionEvent(
 diff --git a/net/minecraft/world/entity/vehicle/minecart/OldMinecartBehavior.java b/net/minecraft/world/entity/vehicle/minecart/OldMinecartBehavior.java
-index eece08119c52628d0918d90b595276210062b5ed..9cce40c0d3f20cc519b8152646216b4e32c5de2c 100644
+index 2c23f6e4c37f830e6146f96ee3be994ab1027062..3e053d944018e14f9b8d5b9c26db87c9f958caff 100644
 --- a/net/minecraft/world/entity/vehicle/minecart/OldMinecartBehavior.java
 +++ b/net/minecraft/world/entity/vehicle/minecart/OldMinecartBehavior.java
 @@ -359,7 +359,7 @@ public class OldMinecartBehavior extends MinecartBehavior {

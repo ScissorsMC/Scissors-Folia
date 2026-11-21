@@ -47,7 +47,7 @@ index fc0be0167c96ce8b24fe3b7f260435dc9bc44e7d..e49f9dfd4b157b66acecded0a4c28f9b
          if (!this.tabSpamThrottler.isIncrementAndUnderThreshold() && !this.server.getPlayerList().isOp(this.player.nameAndId()) && !this.server.isSingleplayerOwner(this.player.nameAndId())) {
              this.disconnectAsync(Component.translatable("disconnect.spam"), org.bukkit.event.player.PlayerKickEvent.Cause.SPAM);
 diff --git a/net/minecraft/util/parsing/packrat/Scope.java b/net/minecraft/util/parsing/packrat/Scope.java
-index 7fe7f5974026a6b883437425fa2af0ee06c2e85c..3a12c9d6b878246cb5124eb00f6b117e75e9b6ba 100644
+index d61341df999d801342385329f87dfef7519f2fa2..a4a7dcea9b12f6ad0a4f7bc9e466957439de72b8 100644
 --- a/net/minecraft/util/parsing/packrat/Scope.java
 +++ b/net/minecraft/util/parsing/packrat/Scope.java
 @@ -270,7 +270,8 @@ public final class Scope {
