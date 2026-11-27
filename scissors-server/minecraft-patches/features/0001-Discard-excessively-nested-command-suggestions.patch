@@ -6,7 +6,7 @@ Subject: [PATCH] Discard excessively nested command suggestions
 Reject recursive command input before it enters the async suggestion queue, and make the authoritative SNBT depth guard report invalid syntax instead of leaking a runtime exception. This prevents completion floods from spamming errors or exhausting the parser stack.
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index fc0be0167c96ce8b24fe3b7f260435dc9bc44e7d..e49f9dfd4b157b66acecded0a4c28f9b69a5fb46 100644
+index d8c6fd1d85c3498c2d9701e9498451deeec06b62..af5f0fbc623fd4754cf15426a7f450882ab30282 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -272,6 +272,7 @@ public class ServerGamePacketListenerImpl
@@ -47,7 +47,7 @@ index fc0be0167c96ce8b24fe3b7f260435dc9bc44e7d..e49f9dfd4b157b66acecded0a4c28f9b
          if (!this.tabSpamThrottler.isIncrementAndUnderThreshold() && !this.server.getPlayerList().isOp(this.player.nameAndId()) && !this.server.isSingleplayerOwner(this.player.nameAndId())) {
              this.disconnectAsync(Component.translatable("disconnect.spam"), org.bukkit.event.player.PlayerKickEvent.Cause.SPAM);
 diff --git a/net/minecraft/util/parsing/packrat/Scope.java b/net/minecraft/util/parsing/packrat/Scope.java
-index d61341df999d801342385329f87dfef7519f2fa2..a4a7dcea9b12f6ad0a4f7bc9e466957439de72b8 100644
+index 7fe7f5974026a6b883437425fa2af0ee06c2e85c..3a12c9d6b878246cb5124eb00f6b117e75e9b6ba 100644
 --- a/net/minecraft/util/parsing/packrat/Scope.java
 +++ b/net/minecraft/util/parsing/packrat/Scope.java
 @@ -270,7 +270,8 @@ public final class Scope {

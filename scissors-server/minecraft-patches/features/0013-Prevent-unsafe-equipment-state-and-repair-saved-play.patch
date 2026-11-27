@@ -6,7 +6,7 @@ Subject: [PATCH] Prevent unsafe equipment state and repair saved players
 Port component, attribute, and player equipment storage invariants from Scissors 26.2. Repair legacy hidden equipment on player load and preserve safe items without replaying enchantment actions.
 
 diff --git a/net/minecraft/core/component/DataComponentPatch.java b/net/minecraft/core/component/DataComponentPatch.java
-index 361d336db298046e25e52db00f8fba474a61ec5a..cd5ba66cd489ec3f5c4b06bc28ce9a881ffb5193 100644
+index 8202975a9668e137b2825bf7510b3221841bdf4b..99ddcd8070133857bbd889c8bce1bc398c430bf2 100644
 --- a/net/minecraft/core/component/DataComponentPatch.java
 +++ b/net/minecraft/core/component/DataComponentPatch.java
 @@ -103,6 +103,7 @@ public final class DataComponentPatch {
@@ -40,10 +40,10 @@ index feb1a72f3d2765dacb354f34723ababec458a27e..1694d5a153f8efa42a22684ee102515d
          this.chatSession = oldPlayer.chatSession;
          this.gameMode.setGameModeForPlayer(oldPlayer.gameMode.getGameModeForPlayer(), oldPlayer.gameMode.getPreviousGameModeForPlayer());
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 44e865f2e0660a7605923f76c1943f081c19a07e..71b4ff00e3d6f8163b58c669c7168b3b9c963838 100644
+index 63390cb82b61bc288e5a0ba6ab47d946ae3122c6..6f67951b93736a61f77558958e5b63bf8562fea8 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -4812,7 +4812,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4813,7 +4813,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          this.stopLocationBasedEffects(brokenItem, inSlot, this.attributes);
      }
  
@@ -53,7 +53,7 @@ index 44e865f2e0660a7605923f76c1943f081c19a07e..71b4ff00e3d6f8163b58c669c7168b3b
              AttributeInstance instance = attributes.getInstance(attribute);
              if (instance != null) {
 diff --git a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
-index 30f540dfa417a09d01388066d3aa95f287d03898..7539c8265b869d89a486c2bfa09e6b28cfbe445c 100644
+index 82fb9b7092ee37bb4b46ad9a352df64821259ddc..833fd1c795c88e098176bba10363edb201255d86 100644
 --- a/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 +++ b/net/minecraft/world/entity/ai/attributes/AttributeInstance.java
 @@ -43,8 +43,13 @@ public class AttributeInstance {
@@ -320,7 +320,7 @@ index 325ab14130d838be8bd96f272b689162feb3af28..54f0600663bd9411242fb0b1dcd0ba70
          this.attackStrengthTicker = 0;
      }
 diff --git a/net/minecraft/world/entity/player/PlayerEquipment.java b/net/minecraft/world/entity/player/PlayerEquipment.java
-index 7d9fd8ea4a9c981aebc9c1b2a67d7a4cdd63e132..30d8f3524d3a35801861e2def60d8e07e65920d9 100644
+index e59787c1698e96df98ef4cf98d62b4a67c4e95dc..607d573e221d590a6d7f33b9885dea5ee5a10d0b 100644
 --- a/net/minecraft/world/entity/player/PlayerEquipment.java
 +++ b/net/minecraft/world/entity/player/PlayerEquipment.java
 @@ -13,9 +13,28 @@ public class PlayerEquipment extends EntityEquipment {
@@ -353,7 +353,7 @@ index 7d9fd8ea4a9c981aebc9c1b2a67d7a4cdd63e132..30d8f3524d3a35801861e2def60d8e07
      public ItemStack get(final EquipmentSlot slot) {
          return slot == EquipmentSlot.MAINHAND ? this.player.getInventory().getSelectedItem() : super.get(slot);
 diff --git a/net/minecraft/world/item/component/ItemAttributeModifiers.java b/net/minecraft/world/item/component/ItemAttributeModifiers.java
-index 015daab278ad0c2648b3659fd2eb9c558b01c126..1c687ea0581f77495b3fd7f44a29c0fd15818951 100644
+index 491f34acb2a145efb8d33119762a44b43a863c6c..1eefae04ea34e4fcadbffe66f99fd510586fa20a 100644
 --- a/net/minecraft/world/item/component/ItemAttributeModifiers.java
 +++ b/net/minecraft/world/item/component/ItemAttributeModifiers.java
 @@ -34,6 +34,14 @@ import org.apache.commons.lang3.function.TriConsumer;
@@ -372,7 +372,7 @@ index 015daab278ad0c2648b3659fd2eb9c558b01c126..1c687ea0581f77495b3fd7f44a29c0fd
      public static final Codec<ItemAttributeModifiers> CODEC = ItemAttributeModifiers.Entry.CODEC
          .listOf()
 diff --git a/net/minecraft/world/item/equipment/Equippable.java b/net/minecraft/world/item/equipment/Equippable.java
-index 747d26c4893dd782045bc6e9d4aabb6aec9c5f0a..9442676c2cd4549b10a4c93f5168be4f371bee7a 100644
+index b0c7b15632bf08808fb9d943f7b3462400f89f56..3e75b0a338536aac672acc17d0e5227200e568a6 100644
 --- a/net/minecraft/world/item/equipment/Equippable.java
 +++ b/net/minecraft/world/item/equipment/Equippable.java
 @@ -44,7 +44,15 @@ public record Equippable(

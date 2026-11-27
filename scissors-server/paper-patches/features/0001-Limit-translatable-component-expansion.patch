@@ -6,7 +6,7 @@ Subject: [PATCH] Limit translatable component expansion
 Repeated translation arguments can expand a small component exponentially during flattening. Cap argument expansion and nesting so malicious payloads cannot exhaust server resources.
 
 diff --git a/src/main/java/io/papermc/paper/adventure/PaperAdventure.java b/src/main/java/io/papermc/paper/adventure/PaperAdventure.java
-index 625923ccbbbc246bb66bb55bd1d573f157b3fdf2..69da811f757fa0ed0c3cb2e8a7b04a146d1ad714 100644
+index 401353b63873fdfa56c9e1dbba4bf117f5602bac..1dbd3cd3181bc6c911a0a04bb5b573c24d198d5b 100644
 --- a/src/main/java/io/papermc/paper/adventure/PaperAdventure.java
 +++ b/src/main/java/io/papermc/paper/adventure/PaperAdventure.java
 @@ -66,6 +66,10 @@ import static java.util.Objects.requireNonNull;

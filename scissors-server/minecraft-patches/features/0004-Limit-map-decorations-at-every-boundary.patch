@@ -6,7 +6,7 @@ Subject: [PATCH] Limit map decorations at every boundary
 Cap persistent and outgoing map decoration collections at 256 entries. At the final client boundary, strip names beyond 32 visible characters or 64 component nodes and refuse interactive or unsupported component contents so stored or plugin-created payloads cannot bypass sanitation.
 
 diff --git a/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java b/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java
-index 30704a9a50c06c12cd0934b5e97662ed619d031d..019c409e7854d7063c9218fcaa904034e3cfb678 100644
+index 27398fd91bc89daa030f77cf354ba382bdf80dad..de82c5f461963eae91ce421a1585b76c9aa93f4f 100644
 --- a/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundMapItemDataPacket.java
 @@ -1,21 +1,36 @@
@@ -124,7 +124,7 @@ index 30704a9a50c06c12cd0934b5e97662ed619d031d..019c409e7854d7063c9218fcaa904034
          final MapId mapId,
          final byte scale,
 diff --git a/net/minecraft/world/item/component/MapDecorations.java b/net/minecraft/world/item/component/MapDecorations.java
-index d4e6a741103d6988247610edfc3c03b9e352570f..d5ed78c2a4a20248e85bf4a41dc7ac9607887fad 100644
+index 4b6d7817847a3105c744723c85b1cf9955b3847e..73e9ee313b00dfaa0776cdf84605807dbde440bf 100644
 --- a/net/minecraft/world/item/component/MapDecorations.java
 +++ b/net/minecraft/world/item/component/MapDecorations.java
 @@ -1,17 +1,45 @@

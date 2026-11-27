@@ -6,7 +6,7 @@ Subject: [PATCH] Test bounded item component serialization
 Extend CountingOps to account for nodes and strings, and cover the reported oversized lock predicate at persistent and untrusted network boundaries.
 
 diff --git a/src/main/java/io/papermc/paper/util/CountingOps.java b/src/main/java/io/papermc/paper/util/CountingOps.java
-index c943e225dc1d71dea2f407a6d7256a94d5f3a02e..d402c592050bd0819abf0eebb5f05d9200bda529 100644
+index 1081e24e4c0a51b791581f9e82556ea63b427b75..9e17ebae524a34f838e448a1feeb230d99622ce2 100644
 --- a/src/main/java/io/papermc/paper/util/CountingOps.java
 +++ b/src/main/java/io/papermc/paper/util/CountingOps.java
 @@ -21,9 +21,17 @@ public final class CountingOps implements DynamicOps<CountingOps.Value> {

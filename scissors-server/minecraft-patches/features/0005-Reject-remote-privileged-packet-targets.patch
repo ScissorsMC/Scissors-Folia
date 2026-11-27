@@ -6,7 +6,7 @@ Subject: [PATCH] Reject remote privileged packet targets
 Require privileged editor and tag-query targets to be loaded and within 32 blocks. Also reject invalid test-instance dimensions and jigsaw depths before mutation, discard client-supplied execution state, and rate-limit abuse logging.
 
 diff --git a/net/minecraft/network/protocol/game/ServerboundJigsawGeneratePacket.java b/net/minecraft/network/protocol/game/ServerboundJigsawGeneratePacket.java
-index a352d385923b7603e9cc86414f2fdd346a6dd231..9a762140a49002bb3b2d7aa5b88ece6a6bcc1f86 100644
+index bbb9797a578eec3fe63ead51b67178f4c1c6964d..9afbfdaeeb6ec74265121b645ac45024969e875e 100644
 --- a/net/minecraft/network/protocol/game/ServerboundJigsawGeneratePacket.java
 +++ b/net/minecraft/network/protocol/game/ServerboundJigsawGeneratePacket.java
 @@ -5,6 +5,7 @@ import net.minecraft.network.FriendlyByteBuf;
@@ -30,7 +30,7 @@ index a352d385923b7603e9cc86414f2fdd346a6dd231..9a762140a49002bb3b2d7aa5b88ece6a
          return this.keepJigsaws;
      }
 diff --git a/net/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket.java b/net/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket.java
-index f67a9bdf23e7610d2f0078304b59f4182a6bb32b..6fa94dae49f4be846398861332c15a25ab270436 100644
+index 20c1ebd9514b0e2b0e8014d052c9d760c5daaf28..b3f5496f0470e544e659fe1d43785e626ff4f02c 100644
 --- a/net/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket.java
 +++ b/net/minecraft/network/protocol/game/ServerboundSetCommandMinecartPacket.java
 @@ -49,6 +49,11 @@ public class ServerboundSetCommandMinecartPacket implements Packet<ServerGamePac
@@ -46,7 +46,7 @@ index f67a9bdf23e7610d2f0078304b59f4182a6bb32b..6fa94dae49f4be846398861332c15a25
          return this.command;
      }
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index e49f9dfd4b157b66acecded0a4c28f9b69a5fb46..552df6d48924b87be83561bb0905976c15f9ce20 100644
+index af5f0fbc623fd4754cf15426a7f450882ab30282..6ec91ad1501130bd2dcab82715824e76a0c6f8f6 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 @@ -273,6 +273,8 @@ public class ServerGamePacketListenerImpl
@@ -226,7 +226,7 @@ index e49f9dfd4b157b66acecded0a4c28f9b69a5fb46..552df6d48924b87be83561bb0905976c
      public void handleMovePlayer(final ServerboundMovePlayerPacket packet) {
          PacketUtils.ensureRunningOnSameThread(packet, this, this.player.level());
 diff --git a/net/minecraft/world/level/block/entity/TestInstanceBlockEntity.java b/net/minecraft/world/level/block/entity/TestInstanceBlockEntity.java
-index 387c98df7c07e9d9f5e89cdd2eb5ccf890a84c27..6af751236bd0227fb1252250ac2f59eb4028a459 100644
+index 1382fb292f08e2633fbabd5cabf477b3b460c779..847c226ce76b3dacdb15fc33ca6c61496f0e1eb2 100644
 --- a/net/minecraft/world/level/block/entity/TestInstanceBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/TestInstanceBlockEntity.java
 @@ -8,6 +8,8 @@ import java.nio.file.Path;
