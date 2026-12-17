@@ -144,6 +144,8 @@ Treat a Folia update as a patch rebase, not a dependency bump.
 2. Set `foliaRef` in `gradle.properties` to the full target Folia commit SHA.
 3. If the target commit changes Minecraft versions, also copy `mcVersion` and `apiVersion` from the target Folia
    `gradle.properties`. Do not guess either value.
+   Move `.github/workflows/release-<old>.yaml` to `release-<new>.yaml` as its header describes; the release workflow
+   refuses to publish when its file name does not match `mcVersion`.
 4. Compare the target Folia root build files, Gradle wrapper, Java/toolchain requirements, and paperweight configuration
    with this repository. Port only changes required to build the new target; retain Scissors project names, group,
    branding, repositories, and owned build behavior.
